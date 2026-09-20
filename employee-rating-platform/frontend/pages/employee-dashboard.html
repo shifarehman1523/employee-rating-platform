@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - ProRate</title>
+    <link rel="stylesheet" href="../css/employee-dashboard.css">
+</head>
+<body>
+
+<div class="employee-dashboard">
+
+    <!-- TOP HEADER -->
+    <header class="employee-header">
+        <div class="brand">
+            <div class="brand-logo">P</div>
+            <div>
+                <h2>ProRate</h2>
+                <span>Rating & Recruitment</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-welcome">
+                <span>Welcome back,</span>
+                <strong id="headerEmployeeName">Employee</strong>
+            </div>
+
+            <div class="header-avatar" id="headerAvatar">E</div>
+
+            <a href="../index.html" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="employee-main">
+
+        <!-- PROFILE SECTION -->
+        <section class="profile-section">
+
+            <div class="profile-card">
+
+                <div class="profile-picture-area">
+                    <div class="profile-picture" id="profilePicture">
+                        E
+                    </div>
+
+                    <button class="change-photo-btn" id="changePhotoBtn">
+                        Change Photo
+                    </button>
+                </div>
+
+
+                <div class="profile-information">
+
+                    <div class="profile-heading">
+                        <div>
+                            <span class="section-label">MY PROFILE</span>
+                            <h1 id="employeeName">Employee Name</h1>
+                            <p id="employeeDepartment">Department</p>
+                        </div>
+
+                        <button class="edit-profile-btn" id="editProfileBtn">
+                            ✎ Edit Profile
+                        </button>
+                    </div>
+
+
+                    <div class="profile-details">
+
+                        <div class="profile-detail">
+                            <span class="detail-label">Email</span>
+                            <strong id="employeeEmail">Not added</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span class="detail-label">Contact</span>
+                            <strong id="employeeContact">Not added</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span class="detail-label">State</span>
+                            <strong id="employeeState">Not added</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span class="detail-label">Education</span>
+                            <strong id="employeeEducation">Not added</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span class="detail-label">Skills</span>
+                            <strong id="employeeSkills">Not added</strong>
+                        </div>
+                        <div class="profile-detail">
+                            <span class="detail-label">Job Role</span>
+                            <strong id="employeeJobRole">Not added</strong>
+                        </div>
+
+                        <div class="profile-detail profile-about">
+                            <span class="detail-label">About Me</span>
+                            <strong id="employeeAboutMe">Not added</strong>
+                        </div>
+
+                    </div>
+                    <div class="profile-completion">
+
+                        <div class="completion-heading">
+                            <div>
+                                <strong>Complete Your Profile</strong>
+                                <span>Add your information to create a complete professional profile.</span>
+                            </div>
+
+                            <strong id="profileCompletion">30%</strong>
+                        </div>
+
+                        <div class="completion-bar">
+                            <div id="profileCompletionBar"></div>
+                        </div>
+
+                        <button class="complete-profile-btn" id="completeProfileBtn">
+                            Complete Your Profile
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RATING CARD -->
+            <div class="rating-card">
+
+                <div class="rating-card-header">
+                    <span class="section-label">MY PERFORMANCE</span>
+                    <h2>Overall Rating</h2>
+                </div>
+
+                <div class="overall-rating">
+                    <strong id="overallRating">0.0</strong>
+                    <span>/ 5.0</span>
+                </div>
+
+                <div class="stars" id="ratingStars">
+                    ☆☆☆☆☆
+                </div>
+
+                <p id="ratingMessage">
+                    No ratings available yet.
+                </p>
+
+                <div id="ratingFeedbackContainer"></div>
+
+                <div class="rating-count">
+                    <strong id="ratingCount">0</strong>
+                    <span>Ratings Received</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD SECTIONS -->
+        <section class="dashboard-content">
+
+
+            <!-- MY APPLICATIONS -->
+            <div class="dashboard-card applications-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="section-label">RECRUITMENT</span>
+                        <h2>My Applications</h2>
+                        <p>Track the jobs you have applied for.</p>
+                    </div>
+
+                    <div class="application-summary">
+                        <div>
+                            <strong id="totalApplications">0</strong>
+                            <span>Total</span>
+                        </div>
+
+                        <div>
+                            <strong id="acceptedApplications">0</strong>
+                            <span>Accepted</span>
+                        </div>
+
+                        <div>
+                            <strong id="pendingApplications">0</strong>
+                            <span>Pending</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="applications-table-wrapper">
+
+                    <table class="applications-table">
+
+                        <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Company</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="applicationsTableBody">
+
+                        <tr>
+                            <td colspan="5" class="empty-table">
+                                You have not applied for any jobs yet.
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- AVAILABLE JOBS -->
+            <div class="dashboard-card jobs-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="section-label">OPPORTUNITIES</span>
+                        <h2>Available Jobs</h2>
+                        <p>Explore jobs posted by companies and apply for suitable opportunities.</p>
+                    </div>
+
+                    <div class="job-count">
+                        <strong id="availableJobCount">0</strong>
+                        <span>Open Jobs</span>
+                    </div>
+
+                </div>
+
+
+                <div class="jobs-container" id="availableJobsContainer">
+
+                    <div class="empty-jobs">
+                        <div class="empty-icon">💼</div>
+                        <h3>No Jobs Available</h3>
+                        <p>New opportunities will appear here when companies post jobs.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PROFILE EDIT MODAL -->
+    <div class="modal" id="profileModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">MY PROFILE</span>
+                    <h2>Complete Your Profile</h2>
+                </div>
+
+                <button class="modal-close" id="closeProfileModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="profileForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="profileContact">Contact Number</label>
+                        <input type="tel" id="profileContact" placeholder="Enter contact number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileState">State</label>
+                        <input type="text" id="profileState" placeholder="Enter your state">
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="profileEducation">Education</label>
+                    <input type="text" id="profileEducation" placeholder="Example: B.Sc Computer Science">
+                </div>
+
+
+                <div class="form-group">
+                    <label for="profileSkills">Skills</label>
+                    <textarea id="profileSkills" rows="3" placeholder="Example: Java, HTML, CSS, MySQL"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileJobRole">Job Role</label>
+                    <input type="text" id="profileJobRole" placeholder="e.g. Software Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="profileBio">About Me</label>
+                    <textarea id="profileBio" rows="4" placeholder="Write a short professional introduction"></textarea>
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-btn" id="cancelProfileBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-profile-btn">
+                        Save Profile
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOB DETAILS MODAL -->
+    <div class="modal" id="jobDetailsModal">
+
+        <div class="modal-content job-details-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">JOB OPPORTUNITY</span>
+                    <h2 id="jobDetailsTitle">Job Details</h2>
+                </div>
+
+                <button class="modal-close" id="closeJobDetailsModal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="jobDetailsContent"></div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/employee-dashboard.js"></script>
+
+</body>
+</html>

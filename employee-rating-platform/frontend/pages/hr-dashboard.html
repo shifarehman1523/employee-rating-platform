@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>HR Dashboard - ProRate</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">P</div>
+            <div><h2>ProRate</h2><span>Rating & Recruitment</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboardSection"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a href="#" class="nav-item" data-section="employeesSection"><span class="nav-icon">👥</span><span>Employees</span></a>
+            <a href="#" class="nav-item" data-section="ratingsSection" id="ratingsNav"><span class="nav-icon">★</span><span>Ratings & Feedback</span></a>
+            <a href="#" class="nav-item" data-section="jobsSection"><span class="nav-icon">💼</span><span>Job Openings</span></a>
+            <a href="#" class="nav-item" data-section="requestsSection"><span class="nav-icon">📨</span><span>Applications</span></a>
+            <a href="#" class="nav-item" id="logoutBtn"><span class="nav-icon">↪</span><span>Logout</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">✓</div>
+            <div><strong>ProRate HR</strong><small>Management Portal</small></div>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+            <div>
+                <p class="header-label">HR MANAGEMENT</p>
+                <h1 id="welcomeMessage">Welcome back</h1>
+                <p class="header-subtitle">Here's what's happening in your company today.</p>
+            </div>
+            <div class="header-profile">
+                <div class="profile-avatar" id="profileAvatar">HR</div>
+                <div><strong id="hrName">HR Manager</strong><span>Human Resources</span></div>
+            </div>
+        </header>
+        <section id="dashboardSection" class="dashboard-section active-section">
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-purple"><div class="kpi-icon">👥</div><div class="kpi-info"><span>Total Employees</span><strong id="totalEmployees">0</strong><small>Employees in company</small></div></div>
+                <div class="kpi-card kpi-indigo"><div class="kpi-icon">★</div><div class="kpi-info"><span>Average Rating</span><strong id="averageRating">0.0</strong><small>Overall performance</small></div></div>
+                <div class="kpi-card kpi-blue"><div class="kpi-icon">💼</div><div class="kpi-info"><span>Open Jobs</span><strong id="openJobs">0</strong><small>Active job openings</small></div></div>
+                <div class="kpi-card kpi-gold"><div class="kpi-icon">📨</div><div class="kpi-info"><span>Total Applications</span><strong id="totalApplications">0</strong><small>Job applications received</small></div></div>
+            </div>
+            <div class="dashboard-top-grid">
+                <div class="dashboard-card rating-overview-card">
+                    <div class="card-header"><div><h2>Employee Rating Overview</h2><p>Overall company performance</p></div><div class="rating-summary"><strong id="dashboardAverageRating">0.0</strong><div id="dashboardRatingStars">☆☆☆☆☆</div></div></div>
+                    <div class="rating-breakdown">
+                        <div class="rating-row"><span>5 ★</span><div class="rating-bar"><div id="rating5Bar"></div></div><strong id="rating5Count">0</strong></div>
+                        <div class="rating-row"><span>4 ★</span><div class="rating-bar"><div id="rating4Bar"></div></div><strong id="rating4Count">0</strong></div>
+                        <div class="rating-row"><span>3 ★</span><div class="rating-bar"><div id="rating3Bar"></div></div><strong id="rating3Count">0</strong></div>
+                        <div class="rating-row"><span>2 ★</span><div class="rating-bar"><div id="rating2Bar"></div></div><strong id="rating2Count">0</strong></div>
+                        <div class="rating-row"><span>1 ★</span><div class="rating-bar"><div id="rating1Bar"></div></div><strong id="rating1Count">0</strong></div>
+                    </div>
+                </div>
+                <div class="dashboard-card top-rated-card">
+                    <div class="card-header"><div><h2>Top Rated Employees</h2><p>Highest performing employees</p></div><span class="card-icon">🏆</span></div>
+                    <div id="topRatedEmployees" class="top-rated-list"><div class="empty-state">No employee ratings available.</div></div>
+                </div>
+                <div class="dashboard-card performance-card">
+                    <div class="card-header"><div><h2>Employee Performance</h2><p>Performance distribution</p></div><span class="card-icon">📊</span></div>
+                    <div class="performance-chart">
+                        <div class="performance-item"><div class="performance-label"><span>Excellent</span><strong id="excellentCount">0</strong></div><div class="performance-track"><div id="excellentBar"></div></div></div>
+                        <div class="performance-item"><div class="performance-label"><span>Good</span><strong id="goodCount">0</strong></div><div class="performance-track"><div id="goodBar"></div></div></div>
+                        <div class="performance-item"><div class="performance-label"><span>Average</span><strong id="averageCount">0</strong></div><div class="performance-track"><div id="averageBar"></div></div></div>
+                        <div class="performance-item"><div class="performance-label"><span>Needs Improvement</span><strong id="needsImprovementCount">0</strong></div><div class="performance-track"><div id="needsImprovementBar"></div></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-bottom-grid">
+                <div class="dashboard-activity">
+                    <section class="dashboard-card activity-card">
+                        <div class="card-header"><div><h2>Employees Working in Your Company</h2><p>Recently active employees</p></div><button type="button" class="secondary-btn" id="viewAllEmployeesBtn">View All</button></div>
+                        <div class="table-wrapper"><table><thead><tr><th>Employee</th><th>Department</th><th>Rating</th><th>Status</th><th>Action</th></tr></thead><tbody id="employeesTableBody"><tr><td colspan="5" class="empty-table">No employees found.</td></tr></tbody></table></div>
+                    </section>
+                    <section class="dashboard-card activity-card">
+                        <div class="card-header"><div><h2>Ratings & Feedback to Employee</h2><p>Recent performance reviews</p></div><button type="button" class="secondary-btn" id="viewAllRatingsBtn">View Ratings</button></div>
+                        <div id="recentRatingsContainer" class="activity-list"><div class="empty-state">No recent ratings available.</div></div>
+                    </section>
+                    <section class="dashboard-card activity-card">
+                        <div class="card-header"><div><h2>Recent Job Openings</h2><p>Latest opportunities posted</p></div><button type="button" class="secondary-btn" id="viewJobsBtn">View Jobs</button></div>
+                        <div id="recentJobsContainer" class="job-list"><div class="empty-state">No jobs available.</div></div>
+                    </section>
+                    <section class="dashboard-card activity-card">
+                        <div class="card-header"><div><h2>Recent Applications</h2><p>Latest employee applications</p></div><button type="button" class="secondary-btn" id="viewRequestsBtn">View Applications</button></div>
+                        <div id="recentRequestsContainer" class="activity-list"><div class="empty-state">No job applications yet.</div></div>
+                    </section>
+                </div>
+                <div class="dashboard-card hiring-overview-card">
+                    <div class="card-header"><div><h2>Hiring Overview</h2><p>Recruitment summary</p></div><span class="card-icon">📈</span></div>
+                    <div class="hiring-stat"><span>Open Jobs</span><strong id="overviewOpenJobs">0</strong></div>
+                    <div class="hiring-stat"><span>Applications</span><strong id="overviewApplications">0</strong></div>
+                    <div class="hiring-stat"><span>Pending Applications</span><strong id="overviewPendingRequests">0</strong></div>
+                    <div class="hiring-stat"><span>Accepted Applications</span><strong id="overviewAcceptedRequests">0</strong></div>
+                    <div class="hiring-stat"><span>Rejected Applications</span><strong id="overviewRejectedRequests">0</strong></div>
+                </div>
+            </div>
+        </section>
+        <section id="employeesSection" class="dashboard-section">
+            <div class="section-heading">
+                <div><span class="section-label">EMPLOYEE MANAGEMENT</span><h2>Employees</h2><p>Employees working in your company.</p></div>
+                <div class="employee-search-box"><span>⌕</span><input type="text" id="companyEmployeeSearch" placeholder="Search employee..." autocomplete="off"></div>
+            </div>
+            <div class="dashboard-card activity-card">
+                <div class="table-wrapper"><table><thead><tr><th>Employee</th><th>Email</th><th>Department</th><th>Rating</th><th>Action</th></tr></thead><tbody id="allEmployeesTableBody"></tbody></table></div>
+            </div>
+        </section>
+        <section id="ratingsSection" class="dashboard-section">
+            <div class="section-heading">
+                <div><span class="section-label">PERFORMANCE</span><h2>Ratings & Feedback</h2><p>Manage ratings and feedback for employees in your company.</p></div>
+                <button type="button" class="primary-btn" id="addRatingBtn">+ Add Rating</button>
+            </div>
+            <div class="dashboard-card activity-card">
+                <div class="table-wrapper"><table><thead><tr><th>Employee</th><th>Reviewer</th><th>Role</th><th>Rating</th><th>Feedback</th><th>Action</th></tr></thead><tbody id="allRatingsTableBody"></tbody></table></div>
+            </div>
+        </section>
+        <section id="jobsSection" class="dashboard-section">
+            <div class="section-heading"><div><span class="section-label">RECRUITMENT</span><h2>Job Openings</h2><p>Create and manage job opportunities.</p></div><button type="button" class="primary-btn" id="postJobBtnSection">+ Post New Job</button></div>
+            <div id="allJobsContainer" class="jobs-grid"></div>
+        </section>
+        <section id="requestsSection" class="dashboard-section">
+            <div class="section-heading"><div><span class="section-label">RECRUITMENT</span><h2>Applications & Requests</h2><p>Review employee job applications and hiring requests.</p></div></div>
+            <div class="dashboard-card activity-card">
+                <div class="table-wrapper"><table><thead><tr><th>Employee</th><th>Job</th><th>Type</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="allRequestsTableBody"></tbody></table></div>
+            </div>
+        </section>
+        <div class="modal" id="jobModal">
+            <div class="modal-content">
+                <div class="modal-header"><div><span class="section-label">JOB MANAGEMENT</span><h2 id="jobModalTitle">Post New Job</h2></div><button type="button" class="modal-close" id="closeJobModal">&times;</button></div>
+                <form id="jobForm">
+                    <input type="hidden" id="editingJobId">
+                    <div class="form-group"><label for="jobTitle">Job Title</label><input type="text" id="jobTitle" required></div>
+                    <div class="form-group"><label for="jobDescription">Job Description</label><textarea id="jobDescription" rows="4" required></textarea></div>
+                    <div class="form-group"><label for="jobMinRating">Minimum Rating</label><select id="jobMinRating"><option value="0">No Minimum</option><option value="1">1.0</option><option value="1.5">1.5</option><option value="2">2.0</option><option value="2.5">2.5</option><option value="3">3.0</option><option value="3.5">3.5</option><option value="4">4.0</option><option value="4.5">4.5</option><option value="5">5.0</option></select></div>
+                    <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelJobBtn">Cancel</button><button type="submit" class="primary-btn" id="saveJobBtn">Save Job</button></div>
+                </form>
+            </div>
+        </div>
+        <div class="modal" id="employeeModal">
+            <div class="modal-content">
+                <div class="modal-header"><div><span class="section-label">EMPLOYEE PROFILE</span><h2>Employee Details</h2></div><button type="button" class="modal-close" id="closeEmployeeModal">&times;</button></div>
+                <div id="employeeDetails" class="employee-details"></div>
+            </div>
+        </div>
+        <div class="modal" id="ratingModal">
+            <div class="modal-content">
+                <div class="modal-header"><div><span class="section-label">PERFORMANCE REVIEW</span><h2 id="ratingModalTitle">Add Rating</h2></div><button type="button" class="modal-close" id="closeRatingModal">&times;</button></div>
+                <form id="ratingForm">
+                    <input type="hidden" id="editingRatingId">
+                    <div class="form-group"><label for="ratingEmployee">Employee</label><select id="ratingEmployee" required><option value="">Select Employee</option></select></div>
+                    <div class="form-group"><label for="employeeRating">Rating</label><select id="employeeRating" required><option value="">Select Rating</option><option value="1">1.0 ★</option><option value="1.5">1.5 ★</option><option value="2">2.0 ★</option><option value="2.5">2.5 ★</option><option value="3">3.0 ★</option><option value="3.5">3.5 ★</option><option value="4">4.0 ★</option><option value="4.5">4.5 ★</option><option value="5">5.0 ★</option></select></div>
+                    <div class="form-group"><label for="ratingComment">Feedback</label><textarea id="ratingComment" rows="4" placeholder="Enter employee feedback..." required></textarea></div>
+                    <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelRatingBtn">Cancel</button><button type="submit" class="primary-btn" id="saveRatingBtn">Save Rating</button></div>
+                </form>
+            </div>
+        </div>
+        <div class="modal" id="applicantsModal">
+            <div class="modal-content large-modal">
+                <div class="modal-header"><div><span class="section-label">JOB APPLICATIONS</span><h2 id="applicantsModalTitle">Applicants</h2></div><button type="button" class="modal-close" id="closeApplicantsModal">&times;</button></div>
+                <div id="applicantsContainer"></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="../js/api.js"></script>
+<script src="../js/hr-dashboard.js"></script>
+</body>
+</html>

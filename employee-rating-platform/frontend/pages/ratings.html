@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratings & Feedback | ProRate</title>
+    <link rel="stylesheet" href="../css/ratings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>ProRate</h2>
+                <span>Rating & Recruitment</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="hr-dashboard.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="employees.html" class="nav-link">
+                <span class="nav-icon">👥</span>
+                <span>Employees</span>
+            </a>
+            <a href="ratings.html" class="nav-link active">
+                <span class="nav-icon">★</span>
+                <span>Ratings & Feedback</span>
+            </a>
+            <a href="hr-dashboard.html#jobsSection" class="nav-link">
+                <span class="nav-icon">💼</span>
+                <span>Job Openings</span>
+            </a>
+            <a href="../index.html" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">✓</div>
+            <div>
+                <strong>ProRate HR</strong>
+                <small>Management Portal</small>
+            </div>
+        </div>
+    </aside><main class="main-content">
+    <header class="topbar">
+        <div>
+            <h1>Ratings & Feedback</h1>
+            <p>Manage employee ratings and performance feedback.</p>
+        </div>
+        <div class="profile">
+            <div class="profile-avatar" id="profileAvatar">HR</div>
+            <div class="profile-info">
+                <strong id="profileName">HR Manager</strong>
+                <span id="profileRole">HR Manager</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+                <span>Total Ratings</span>
+                <h2 id="totalRatings">0</h2>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+                <span>Average Rating</span>
+                <h2 id="averageRating">0.0</h2>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-user-check"></i></div>
+            <div>
+                <span>Rated Employees</span>
+                <h2 id="ratedEmployees">0</h2>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-comment-dots"></i></div>
+            <div>
+                <span>With Feedback</span>
+                <h2 id="feedbackCount">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="toolbar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search employee or reviewer...">
+        </div>
+        <select id="ratingFilter">
+            <option value="all">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4.5">4.5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3.5">3.5 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2.5">2.5 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1.5">1.5 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+        <select id="roleFilter">
+            <option value="all">All Roles</option>
+            <option value="HR Manager">HR Manager</option>
+            <option value="Manager">Manager</option>
+            <option value="Team Lead">Team Lead</option>
+            <option value="Supervisor">Supervisor</option>
+        </select>
+        <button class="add-rating-btn" onclick="openRatingModal()">
+            <i class="fa-solid fa-plus"></i>
+            Add Rating
+        </button>
+    </section>
+
+    <section class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>EMPLOYEE</th>
+                <th>REVIEWER</th>
+                <th>ROLE</th>
+                <th>RATING</th>
+                <th>FEEDBACK</th>
+                <th>ACTION</th>
+            </tr>
+            </thead>
+            <tbody id="ratingsTableBody">
+            <tr>
+                <td colspan="6" class="loading-state">Loading ratings...</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</div><div id="ratingModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Rating</h2>
+                <p>Add employee performance feedback.</p>
+            </div>
+            <button class="close-btn" onclick="closeRatingModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>    <form id="ratingForm">
+        <div class="form-group">
+            <label for="employeeId">Employee</label>
+            <select id="employeeId" required>
+                <option value="">Select Employee</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="reviewerName">Reviewer Name</label>
+            <input type="text" id="reviewerName" placeholder="Enter reviewer name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="reviewerEmail">Reviewer Email</label>
+            <input type="email" id="reviewerEmail" placeholder="Enter reviewer email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="reviewerRole">Reviewer Role</label>
+            <select id="reviewerRole" required>
+                <option value="">Select Role</option>
+                <option value="HR Manager">HR Manager</option>
+                <option value="Manager">Manager</option>
+                <option value="Team Lead">Team Lead</option>
+                <option value="Supervisor">Supervisor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4.5">4.5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3.5">3.5 - Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2.5">2.5 - Needs Improvement</option>
+                <option value="2">2 - Needs Improvement</option>
+                <option value="1.5">1.5 - Poor</option>
+                <option value="1">1 - Poor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="feedback">Feedback</label>
+            <textarea id="feedback" rows="4" placeholder="Write performance feedback..." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" onclick="closeRatingModal()">Cancel</button>
+            <button type="submit" class="save-btn" id="saveRatingBtn">
+                <i class="fa-solid fa-check"></i>
+                Add Rating
+            </button>
+        </div>
+    </form>
+    </div>
+
+</div><script src="../js/ratings.js"></script></body>
+</html>

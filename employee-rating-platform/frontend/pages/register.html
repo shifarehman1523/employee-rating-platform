@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - ProRate</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="logo">
+            ✨
+        </div>
+
+        <h1>Create Account</h1>
+        <p class="subtitle">Join ProRate - Rating & Recruitment</p>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+                <label for="registerName">Full Name</label>
+                <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required>
+            </div>
+
+            <div class="input-group">
+                <label for="registerEmail">Email</label>
+                <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required>
+            </div>
+
+            <div class="input-group">
+                <label for="registerPassword">Password</label>
+                <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        required>
+            </div>
+
+            <div class="input-group">
+                <label for="registerRole">Role</label>
+
+                <select id="registerRole" required>
+                    <option value="">Select your role</option>
+                    <option value="EMPLOYEE">Employee</option>
+                    <option value="HR">HR</option>
+                    <option value="MANAGER">Manager</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="regCompany">Company Name</label>
+                <input
+                        type="text"
+                        id="regCompany"
+                        placeholder="Enter your company name"
+                        required>
+            </div>
+
+            <div class="input-group" id="companyEmailGroup">
+                <label for="regCompanyEmail">
+                    Company Email <span>(Optional for HR)</span>
+                </label>
+                <input
+                        type="email"
+                        id="regCompanyEmail"
+                        placeholder="Enter company email">
+            </div>
+
+            <div class="input-group" id="departmentGroup">
+                <label for="regDepartment">Department</label>
+
+                <input
+                        type="text"
+                        id="regDepartment"
+                        list="departmentOptions"
+                        placeholder="Select or type your department">
+
+                <datalist id="departmentOptions">
+                    <option value="Computer Science">
+                    <option value="IT">
+                    <option value="Human Resources">
+                    <option value="Finance">
+                    <option value="Marketing">
+                    <option value="Sales">
+                    <option value="Operations">
+                </datalist>
+            </div>
+
+            <button type="submit" id="registerBtn">
+                Register
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="../index.html">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/register.js"></script>
+
+</body>
+</html>

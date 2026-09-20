@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Employees | ProRate</title>
+    <link rel="stylesheet" href="../css/employees.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>ProRate</h2>
+                <span>Rating & Recruitment</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="hr-dashboard.html" class="nav-item" data-section="dashboardSection">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="employees.html" class="nav-link active">
+                <span class="nav-icon">👥</span>
+                <span>Employees</span>
+            </a>
+            <a href="ratings.html" class="nav-item" id="ratingsNav">
+                <span class="nav-icon">★</span>
+                <span>Ratings & Feedback</span>
+            </a>
+            <a href="hr-dashboard.html#jobsSection" class="nav-link">
+                <span class="nav-icon">💼</span>
+                <span>Job Openings</span>
+            </a>
+            <a href="../index.html" class="nav-item" id="logoutBtn">
+                <span class="nav-icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-icon">✓</div>
+            <div>
+                <strong>ProRate HR</strong>
+                <small>Management Portal</small>
+            </div>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <div class="global-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="globalSearch" placeholder="Search employees, jobs, or departments...">
+            </div>
+            <div class="top-right">
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>0</span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar" id="userInitials">HR</div>
+                    <div>
+                        <strong id="userName">HR Manager</strong>
+                        <small>HR Manager</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+        <section class="content">
+            <div class="page-heading">
+                <div>
+                    <h1>Employees</h1>
+                    <p>Manage and monitor your organization's employees.</p>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <span>Total Employees</span>
+                        <strong id="totalEmployees">0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <span>Rated Employees</span>
+                        <strong id="ratedEmployees">0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon purple">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <span>Average Rating</span>
+                        <strong id="averageRating">0.0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon orange">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div>
+                        <span>Departments</span>
+                        <strong id="departmentCount">0</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="employee-card">
+                <div class="table-header">
+                    <div>
+                        <h2>All Employees</h2>
+                        <p>View employee information and ratings.</p>
+                    </div>
+                    <div class="filters">
+                        <div class="search-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="employeeSearch" placeholder="Search employees...">
+                        </div>
+                        <select id="departmentFilter">
+                            <option value="all">All Departments</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>EMAIL</th>
+                            <th>DEPARTMENT</th>
+                            <th>RATING</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                        </thead>
+                        <tbody id="employeeTable">
+                        <tr>
+                            <td colspan="6" class="loading">Loading employees...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyMessage" class="empty-message" style="display:none;">
+                    <div>
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3>No employees found</h3>
+                    <p>Try changing your search or department filter.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<div id="employeeModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Employee</h2>
+                <p>Enter the employee's information below.</p>
+            </div>
+            <button onclick="closeModal()" class="close-button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <form id="employeeForm">
+            <input type="hidden" id="employeeId">
+            <div class="form-group">
+                <label for="employeeName">Employee Name</label>
+                <input type="text" id="employeeName" placeholder="Enter full name" required>
+            </div>
+            <div class="form-group">
+                <label for="employeeEmail">Email Address</label>
+                <input type="email" id="employeeEmail" placeholder="Enter email address" required>
+            </div>
+            <div class="form-group">
+                <label for="employeeDepartment">Department</label>
+                <select id="employeeDepartment" required>
+                    <option value="">Select Department</option>
+                    <option value="CS">Computer Science</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="HR">Human Resources</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Design">Design</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" onclick="closeModal()" class="cancel-button">Cancel</button>
+                <button type="submit" class="save-button">
+                    <i class="fa-solid fa-check"></i>
+                    Save Employee
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="../js/employees.js"></script>
+</body>
+</html>

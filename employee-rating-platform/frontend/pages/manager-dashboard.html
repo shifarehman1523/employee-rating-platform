@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - ProRate</title>
+    <link rel="stylesheet" href="../css/manager-dashboard.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo-section">
+            <h2>ProRate</h2>
+            <p>Rating & Recruitment</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active" onclick="showSection('dashboard');return false;">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('employees');return false;">
+                <span class="menu-icon">👥</span>
+                <span>Employees in My Department</span>
+            </a>
+            <a href="#" class="menu-item" onclick="showSection('ratings');return false;">
+                <span class="menu-icon">★</span>
+                <span>Ratings</span>
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="menu-item logout" onclick="logout();return false;">
+                <span class="menu-icon">↪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="dashboardSection">
+            <div class="page-header">
+                <div>
+                    <h1 id="welcomeMessage">Welcome, Manager 👋</h1>
+                    <p>Here's an overview of your department's performance.</p>
+                </div>
+                <div class="manager-profile" id="managerInitial">M</div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon employee-icon">👥</div>
+                    <div>
+                        <span>Total Employees</span>
+                        <h2 id="totalEmployees">0</h2>
+                        <p>In your department</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon rating-icon">★</div>
+                    <div>
+                        <span>Average Rating</span>
+                        <h2 id="averageRating">0.0</h2>
+                        <p>Department average</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="card-heading">
+                        <div class="card-icon">★</div>
+                        <div>
+                            <h3>Employee Rating Overview</h3>
+                            <p>Department ratings</p>
+                        </div>
+                    </div>
+                    <div class="rating-display">
+                        <strong id="overviewRating">0.0</strong>
+                        <div id="overviewStars">☆☆☆☆☆</div>
+                        <span>Average employee rating</span>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-heading">
+                        <div class="card-icon">↗</div>
+                        <div>
+                            <h3>Employee Performance</h3>
+                            <p>Department performance</p>
+                        </div>
+                    </div>
+                    <div class="performance-display">
+                        <strong id="performancePercentage">0%</strong>
+                        <span>Overall Performance</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="performanceBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-heading">
+                        <div class="card-icon trophy">♛</div>
+                        <div>
+                            <h3>Top Rated Employees</h3>
+                            <p>Your department</p>
+                        </div>
+                    </div>
+                    <div id="topEmployees" class="top-employees">
+                        <div class="empty-message">No employee data available</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="large-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Employees Working in Your Department</h2>
+                        <p>View employees and their current ratings.</p>
+                    </div>
+                    <button class="view-all-btn" onclick="showSection('employees')">View All</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Rating</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+                        <tr>
+                            <td colspan="4" class="empty-table">Loading employees...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="large-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Ratings & Feedback</h2>
+                        <p>Review employee ratings and feedback.</p>
+                    </div>
+                    <button class="view-all-btn" onclick="showSection('ratings')">View All</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Rating</th>
+                            <th>Feedback</th>
+                            <th>Reviewer</th>
+                        </tr>
+                        </thead>
+                        <tbody id="ratingTableBody">
+                        <tr>
+                            <td colspan="4" class="empty-table">Loading ratings...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="employeesSection" class="hidden-section">
+                <div class="section-header">
+                    <div><span class="section-label">EMPLOYEE MANAGEMENT</span><h2>Employees</h2><p>Employees working in your department.</p></div>
+                    <div class="employee-search-box">
+                        <span>⌕</span>
+                    <input
+                            type="text"
+                            id="managerEmployeeSearch"
+                            placeholder="Search employee..."
+                            autocomplete="off">
+                </div>
+            </div>
+
+            <div class="large-section">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Rating</th>
+                        </tr>
+                        </thead>
+                        <tbody id="allEmployeeTableBody">
+                        <tr>
+                            <td colspan="4" class="empty-table">Loading employees...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="ratingsSection" class="hidden-section">
+            <div class="page-header">
+                <div>
+                    <h1>Ratings & Feedback</h1>
+                    <p>Add, edit and manage employee performance ratings.</p>
+                </div>
+            </div>
+
+            <div class="large-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Employee Ratings</h2>
+                        <p>Manage ratings for employees in your department.</p>
+                    </div>
+                    <button class="add-rating-btn" onclick="openManagerRatingModal()">+ Add Rating</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Reviewer</th>
+                            <th>Role</th>
+                            <th>Rating</th>
+                            <th>Feedback</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="managerRatingsTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-table">Loading ratings...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="managerRatingModal" class="manager-rating-modal">
+    <div class="manager-rating-modal-content">
+        <div class="manager-rating-modal-header">
+            <div>
+                <h2 id="managerRatingModalTitle">Add Rating</h2>
+                <p id="managerRatingEmployeeName">Select an employee</p>
+            </div>
+            <button type="button" class="manager-rating-close" onclick="closeManagerRatingModal()">×</button>
+        </div>
+
+        <form id="managerRatingForm">
+            <input type="hidden" id="managerRatingId">
+
+            <div class="manager-rating-form-group">
+                <label>Employee</label>
+                <select id="managerRatingEmployeeId" required>
+                    <option value="">Select Employee</option>
+                </select>
+            </div>
+
+            <div class="manager-rating-form-group">
+                <label>Reviewer Name</label>
+                <input type="text" id="managerReviewerName" readonly>
+            </div>
+
+            <div class="manager-rating-form-group">
+                <label>Reviewer Email</label>
+                <input type="email" id="managerReviewerEmail" readonly>
+            </div>
+
+            <div class="manager-rating-form-group">
+                <label>Reviewer Role</label>
+                <input type="text" id="managerReviewerRole" value="Manager" readonly>
+            </div>
+
+            <div class="manager-rating-form-group">
+                <label>Rating</label>
+                <select id="managerRatingValue" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4.5">4.5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3.5">3.5 - Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2.5">2.5 - Needs Improvement</option>
+                    <option value="2">2 - Needs Improvement</option>
+                    <option value="1.5">1.5 - Poor</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+            </div>
+
+            <div class="manager-rating-form-group">
+                <label>Feedback</label>
+                <textarea id="managerRatingFeedback" rows="4" placeholder="Write performance feedback..." required></textarea>
+            </div>
+
+            <div class="manager-rating-actions">
+                <button type="button" class="manager-rating-cancel" onclick="closeManagerRatingModal()">Cancel</button>
+                <button type="submit" class="manager-rating-save" id="managerRatingSaveButton">Add Rating</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="managerEmployeeModal" class="modal">
+    <div class="modal-content employee-profile-modal">
+        <button id="closeManagerEmployeeModal" class="close-btn">&times;</button>
+        <div id="managerEmployeeDetails"></div>
+    </div>
+</div>
+
+<script src="../js/manager-dashboard.js"></script>
+</body>
+</html>
